@@ -41,7 +41,7 @@
     if (mode === 'preview') return { status: 'preview' };
     if (mode === 'mailto') {
       // No server yet: open the visitor's email app with the enquiry ready to send.
-      const order = ['direction', 'name', 'company', 'email', 'phone', 'market', 'volume', 'wholesale', 'projectType', 'timing', 'spec', 'packaging', 'channels', 'lines', 'message'];
+      const order = ['direction', 'name', 'company', 'email', 'phone', 'market', 'volume', 'wholesale', 'message'];
       const meta = ['intent', 'source', 'from', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
       const line = k => data[k] ? `${LABELS[k] || k}: ${data[k]}` : '';
       const body = order.map(line).filter(Boolean).join('\n') + '\n\n' + meta.map(line).filter(Boolean).join('\n');
@@ -70,82 +70,113 @@
   try { utm = JSON.parse(sessionStorage.getItem('utm') || '{}'); } catch (e) { utm = {}; }
   if (UTM.some(k => qs.get(k))) { utm = {}; UTM.forEach(k => { if (qs.get(k)) utm[k] = qs.get(k).slice(0, 120); }); try { sessionStorage.setItem('utm', JSON.stringify(utm)); } catch (e) {} }
 
-  const LABELS = { name: 'Contact name', company: 'Company / brand', email: 'Email address', direction: 'Enquiry about', market: 'Target market(s)', volume: 'Estimated volume', projectType: 'Your business', timing: 'Desired timing', spec: 'Product specification', packaging: 'Packaging requirements', wholesale: 'Expected wholesale volume', channels: 'Sales channels', lines: 'GARANT lines of interest', phone: 'Phone', message: 'Project', intent: 'Intent', source: 'Source page', from: 'Came from', utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign', utm_term: 'utm_term', utm_content: 'utm_content' };
+  const LABELS = { email: 'Email', direction: 'Enquiry about', name: 'Name', company: 'Company / brand', market: 'Target market(s)', phone: 'Phone / WhatsApp', volume: 'Estimated volume', wholesale: 'Expected wholesale volume', message: 'Project', intent: 'Intent', source: 'Source page', from: 'Came from', utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign', utm_term: 'utm_term', utm_content: 'utm_content' };
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  // Partial-lead hook. Sends only after the visitor presses Continue / Send, never while typing.
+  // Off until CFG.form.leadEndpoint is set (see config.js). Nothing is kept in the browser.
+  function sendLead(stage, data) {
+    const url = CFG.form && CFG.form.leadEndpoint;
+    if (!url) return;
+    const body = JSON.stringify(Object.assign({ stage, page: location.pathname }, data));
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
+      fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body });
+    } catch (e) {}
+  }
 
   document.querySelectorAll('form.enq').forEach(form => {
-    const full = form.dataset.form === 'full';
     const el = n => form.elements[n];
-    if (full) {
-      el('intent').value = intent || 'quote';
-      el('from').value = from;
-    }
+    const steps = [...form.querySelectorAll('.fstep')];
+    const prog = form.querySelector('.fprog');
+    const leadId = newId();
+    let cur = 1;
+
+    if (el('source').value === 'contact') { el('intent').value = intent || el('intent').value || 'quote'; el('from').value = from; }
     UTM.forEach(k => { if (el(k) && utm[k]) el(k).value = utm[k]; });
-    // prefill from intent (contact page) or the form's own intent (short forms)
     const map = (T.intents || {})[el('intent').value] || {};
     if (map.direction && el('direction')) el('direction').value = map.direction;
-    if (map.projectType && el('projectType')) el('projectType').value = map.projectType;
     if (map.message && el('message') && !el('message').value) el('message').value = map.message;
 
-    // OEM and GARANT distribution use different fields: hide (and disable) the ones that do not apply
-    const GARANT = 'GARANT distribution';
-    const isGarant = () => el('direction').value === GARANT;
-    const toggle = () => {
-      const g = isGarant();
-      form.querySelectorAll('[data-only]').forEach(w => {
-        const on = w.dataset.only === (g ? 'garant' : 'oem');
-        w.hidden = !on;
-        w.querySelectorAll('input,select,textarea').forEach(c => { c.disabled = !on; if (!on) { c.removeAttribute('aria-invalid'); const e = document.getElementById(c.id + '-err'); if (e) e.hidden = true; } });
-      });
-    };
-    el('direction').addEventListener('change', toggle);
-    toggle();
+    // OEM vs GARANT distribution: show the matching volume field
+    const isGarant = () => el('direction').value === 'GARANT distribution';
+    const toggle = () => form.querySelectorAll('[data-only]').forEach(w => {
+      const on = w.dataset.only === (isGarant() ? 'garant' : 'oem');
+      w.hidden = !on; w.querySelectorAll('input,select,textarea').forEach(c => { c.disabled = !on; });
+    });
+    el('direction').addEventListener('change', toggle); toggle();
 
-    const rules = [
-      ['name', v => v.trim() !== '', T.validation.name],
-      ['company', v => v.trim() !== '', T.validation.company],
-      ['email', v => emailOk(v.trim()), T.validation.email],
-      ['direction', v => v !== '', T.validation.direction],
-      ['market', v => v.trim() !== '', T.validation.market],
-      ...(full ? [['volume', v => isGarant() || v !== '', T.validation.volume], ['wholesale', v => !isGarant() || v.trim() !== '', T.validation.wholesale]] : []),
-    ];
+    const RULES = {
+      1: [['email', v => emailOk(v.trim()), T.validation.email], ['direction', v => v !== '', T.validation.direction]],
+      2: [['name', v => v.trim() !== '', T.validation.name], ['company', v => v.trim() !== '', T.validation.company]],
+      3: [],
+    };
     const showErr = (name, msg) => {
       const f = el(name), e = document.getElementById(f.id + '-err');
       if (msg) { f.setAttribute('aria-invalid', 'true'); e.textContent = msg; e.hidden = false; }
       else { f.removeAttribute('aria-invalid'); e.textContent = ''; e.hidden = true; }
     };
-    // clear an error as soon as the field becomes valid (on input, not on blur: a blur-time
-    // layout shift can move the submit button away from the pointer and swallow the click)
-    rules.forEach(([n, ok, msg]) => ['input', 'change'].forEach(evt => el(n).addEventListener(evt, () => { if (el(n).getAttribute('aria-invalid') && ok(el(n).value)) showErr(n, ''); })));
-    rules.forEach(([n, ok, msg]) => el(n).addEventListener('blur', () => { if (el(n).getAttribute('aria-invalid') && !ok(el(n).value)) showErr(n, msg); }));
+    Object.values(RULES).flat().forEach(([n, ok]) => ['input', 'change'].forEach(evt => el(n).addEventListener(evt, () => { if (el(n).getAttribute('aria-invalid') && ok(el(n).value)) showErr(n, ''); })));
+    const valid = n => {
+      let first = null;
+      RULES[n].forEach(([k, ok, msg]) => { const bad = !ok(el(k).value); showErr(k, bad ? msg : ''); if (bad && !first) first = el(k); });
+      if (first) first.focus();
+      return !first;
+    };
+    const collect = () => { const d = { leadId }; new FormData(form).forEach((v, k) => { d[k] = String(v).trim(); }); return d; };
+
+    const go = (n, focus = true) => {
+      cur = n;
+      steps.forEach(s => { s.hidden = +s.dataset.step !== n; });
+      if (prog) {
+        prog.querySelector('b').textContent = n;
+        prog.querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i < n); li.classList.toggle('now', i === n - 1); });
+      }
+      if (focus) {
+        const f = steps[n - 1].querySelector('input:not([disabled]),select:not([disabled]),textarea');
+        if (f) f.focus({ preventScroll: true });
+        const top = form.getBoundingClientRect().top;
+        if (top < 0 || top > innerHeight * 0.6) form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    };
+    form.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+      if (!valid(cur)) return;
+      sendLead(cur === 1 ? 'step1' : 'step2', collect());
+      go(cur + 1);
+    }));
+    form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => go(cur - 1)));
+    // Enter in a text field moves to the next step instead of submitting early
+    form.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < 3) { e.preventDefault(); steps[cur - 1].querySelector('[data-next]').click(); }
+    });
 
     let busy = false;
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
       if (busy) return;
-      let first = null;
-      rules.forEach(([n, ok, msg]) => { const bad = !ok(el(n).value); showErr(n, bad ? msg : ''); if (bad && !first) first = el(n); });
-      const out = form.querySelector('.fresult');
-      if (first) { out.hidden = true; first.focus(); return; }
-
-      const data = {};
-      new FormData(form).forEach((v, k) => { data[k] = String(v).trim(); });
+      if (cur < 3) { steps[cur - 1].querySelector('[data-next]').click(); return; }
+      for (const n of [1, 2]) if (!RULES[n].every(([k, ok]) => ok(el(k).value))) { go(n, false); valid(n); return; }
+      const data = collect();
       busy = true;
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+      sendLead('complete', data);
       const res = await submitEnquiry(data);
       busy = false; btn.disabled = false;
 
+      const out = form.querySelector('.fresult');
       out.classList.remove('warn', 'ok');
       if (res.status === 'preview') {
-        const rows = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `<dt>${esc(LABELS[k] || k)}</dt><dd>${esc(v)}</dd>`).join('');
+        const rows = Object.entries(data).filter(([k, v]) => v && k !== 'leadId').map(([k, v]) => `<dt>${esc(LABELS[k] || k)}</dt><dd>${esc(v)}</dd>`).join('');
         out.classList.add('warn');
         out.innerHTML = `<h3>${esc(T.previewDone)}</h3><p>${esc(T.previewSub)}</p><dl>${rows}</dl>`;
       } else if (res.status === 'mailto') {
         out.classList.add('ok');
         out.innerHTML = `<h3>${esc(T.mailtoDone)}</h3><p>${esc(T.mailtoSub)} <a href="mailto:${esc(CFG.contactEmail)}">${esc(CFG.contactEmail)}</a>.</p><pre class="mail-copy">${esc(res.body)}</pre><p><a class="mail-again" href="${esc(res.href)}">${esc(T.mailtoAgain)}</a></p>`;
       } else if (res.status === 'ok') {
-        out.classList.add('ok'); out.innerHTML = `<h3>${esc(T.success)}</h3>`; form.reset();
+        out.classList.add('ok'); out.innerHTML = `<h3>${esc(T.success)}</h3>`;
+        steps.forEach(s => { s.hidden = true; }); if (prog) prog.hidden = true;
       } else if (res.status === 'not-configured') {
         out.classList.add('warn'); out.innerHTML = `<h3>${esc(T.notConfigured)}</h3>`;
       } else {
