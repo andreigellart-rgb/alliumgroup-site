@@ -79,8 +79,9 @@
   // Off until CFG.form.leadEndpoint is set (see config.js). Nothing is kept in the browser.
   function sendLead(stage, data) {
     const url = CFG.form && CFG.form.leadEndpoint;
-    if (!url) return;
-    const body = JSON.stringify(Object.assign({ stage, page: location.pathname }, data));
+    if (!url || CFG.form.mode === 'preview') return;
+    const clean = {}; Object.keys(data).forEach(k => { if (data[k]) clean[k] = data[k]; });
+    const body = JSON.stringify(Object.assign({ event: 'lead', stage, site: location.hostname.replace(/^www\./, ''), page: location.pathname }, clean));
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
       fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body });
