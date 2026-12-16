@@ -46,7 +46,9 @@
       const line = k => data[k] ? `${LABELS[k] || k}: ${data[k]}` : '';
       const body = order.map(line).filter(Boolean).join('\n') + '\n\n' + meta.map(line).filter(Boolean).join('\n');
       const subject = `Enquiry from alliumgroup.eu: ${data.direction || 'General'} · ${data.company || data.name || ''}`;
-      const href = `mailto:${CFG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const to = CFG.salesEmail || CFG.contactEmail;
+      const cc = CFG.salesEmail ? `&cc=${encodeURIComponent(CFG.contactEmail)}` : '';
+      const href = `mailto:${to}?subject=${encodeURIComponent(subject)}${cc}&body=${encodeURIComponent(body)}`;
       window.location.href = href;
       return { status: 'mailto', body, href };
     }
@@ -175,7 +177,7 @@
         out.innerHTML = `<h3>${esc(T.previewDone)}</h3><p>${esc(T.previewSub)}</p><dl>${rows}</dl>`;
       } else if (res.status === 'mailto') {
         out.classList.add('ok');
-        out.innerHTML = `<h3>${esc(T.mailtoDone)}</h3><p>${esc(T.mailtoSub)} <a href="mailto:${esc(CFG.contactEmail)}">${esc(CFG.contactEmail)}</a>.</p><pre class="mail-copy">${esc(res.body)}</pre><p><a class="mail-again" href="${esc(res.href)}">${esc(T.mailtoAgain)}</a></p>`;
+        out.innerHTML = `<h3>${esc(T.mailtoDone)}</h3><p>${esc(T.mailtoSub)} <a href="mailto:${esc(CFG.salesEmail || CFG.contactEmail)}">${esc(CFG.salesEmail || CFG.contactEmail)}</a>.</p><pre class="mail-copy">${esc(res.body)}</pre><p><a class="mail-again" href="${esc(res.href)}">${esc(T.mailtoAgain)}</a></p>`;
       } else if (res.status === 'ok') {
         out.classList.add('ok'); out.innerHTML = `<h3>${esc(T.success)}</h3>`;
         steps.forEach(s => { s.hidden = true; }); if (prog) prog.hidden = true;
