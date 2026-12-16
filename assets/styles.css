@@ -669,3 +669,4 @@ img.wm.wm-lg{height:44px}
 @media (max-width:640px){.lab-facts{grid-template-columns:1fr}.lab-facts>div,.lab-facts>div:nth-child(2n){padding:20px 0;border-left:0}.gal-2 .ph-full img{aspect-ratio:4/3}}
 .gal-steps{margin-top:40px}
 .two>.ph img{aspect-ratio:3/2}
+.pack-opt{margin-top:14px;font-size:15px;color:#333}
