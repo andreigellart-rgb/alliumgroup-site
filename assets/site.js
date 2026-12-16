@@ -102,8 +102,9 @@
 
     // OEM vs GARANT distribution: show the matching volume field
     const isGarant = () => el('direction').value === 'GARANT distribution';
+    const kind = () => isGarant() ? 'garant' : (el('direction').value === 'Other question' ? 'other' : 'oem');
     const toggle = () => form.querySelectorAll('[data-only]').forEach(w => {
-      const on = w.dataset.only === (isGarant() ? 'garant' : 'oem');
+      const on = w.dataset.only === kind();
       w.hidden = !on; w.querySelectorAll('input,select,textarea').forEach(c => { c.disabled = !on; });
     });
     el('direction').addEventListener('change', toggle); toggle();
