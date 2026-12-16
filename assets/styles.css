@@ -572,3 +572,12 @@ img.wm.wm-lg{height:44px}
   .fback{order:2;background:transparent}
 }
 @media (max-width:640px){.fback{justify-content:center;gap:10px}}
+
+/* company details */
+.ftr-legal{margin-top:18px;display:grid;gap:6px;font-size:13px;color:var(--muted);line-height:1.5}
+.ftr-legal b{color:var(--ink);font-weight:700}
+.ftr-legal a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.cpanel .cp-sub{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:4px}
+.cpanel .cp-link{display:inline-block;margin-top:6px;font-weight:600;font-size:13.5px;color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+.facts-about{padding:clamp(8px,2vw,24px) 0 clamp(40px,5vw,64px)}
+.ftr-legal p{max-width:none}
