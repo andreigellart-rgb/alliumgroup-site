@@ -667,3 +667,5 @@ img.wm.wm-lg{height:44px}
 .dark .lab-more{color:#fff}
 .gal-2 .ph-full img{aspect-ratio:21/9;object-position:center 45%}
 @media (max-width:640px){.lab-facts{grid-template-columns:1fr}.lab-facts>div,.lab-facts>div:nth-child(2n){padding:20px 0;border-left:0}.gal-2 .ph-full img{aspect-ratio:4/3}}
+.gal-steps{margin-top:40px}
+.two>.ph img{aspect-ratio:3/2}
