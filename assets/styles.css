@@ -713,15 +713,25 @@ img.wm.wm-lg{height:44px}
 /* room under the footer so the round button never covers the legal lines */
 .ftr{padding-bottom:96px}
 @media (max-width:640px){.ftr{padding-bottom:88px}}
-/* GARANT page: intro line, range cards */
+/* GARANT page: intro line, catalogue rows, final block */
 .intro p.intro-made{margin-top:14px;font-size:15.5px;color:var(--muted);padding-left:14px;border-left:2px solid var(--red);max-width:60ch}
-.pgrid.ranges{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:980px){.pgrid.ranges{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.pgrid.ranges{grid-template-columns:minmax(0,1fr)}}
-.pcard.range{padding-top:0;min-width:0}
-.range-img{margin:0 -22px 6px;border-bottom:1px solid var(--line-2);background:#fff}
-.range-img img{display:block;width:100%;height:auto;aspect-ratio:1}
-.range h2{font-size:21px;letter-spacing:-.01em}
-.range .range-spec{color:var(--red);font-size:11px;margin-top:-2px}
-.range .range-fl{font-size:14px;color:var(--muted);line-height:1.6}
-.ranges+.btns{margin-top:28px}
+.lines{display:grid;gap:12px}
+.line-card{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;border:1px solid var(--line-2);background:#fff;padding:20px;scroll-margin-top:110px}
+.line-img{margin:0;border:1px solid var(--line-2);background:#fff}
+.line-img img{display:block;width:100%;height:auto;aspect-ratio:1}
+.line-body h3{font-size:22px}
+.line-body>p{margin-top:8px;font-size:16px}
+.line-strength{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:7px 12px;border:1.5px solid var(--ink);background:var(--paper);font-size:15px}
+.line-strength .mono{font-size:10px;color:var(--muted)}
+.line-strength b{font-weight:800;letter-spacing:-.01em}
+.line-strength.tbc{border-color:var(--line-2);background:#fff}
+.line-strength.tbc b{font-weight:600}
+.line-count{margin-top:18px;color:var(--muted);font-size:10.5px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips li{border:1px solid var(--line-2);padding:5px 9px;font-size:13px;line-height:1.2;color:var(--ink)}
+.line-notes{margin-top:32px;max-width:72ch}
+.line-notes p+p{margin-top:8px}
+.garant-cta>div>p{margin-top:14px;font-size:17px;max-width:52ch}
+.garant-cta .btns{margin-top:26px}
+.see-factory{display:inline-block;margin-top:18px}
+@media (max-width:640px){.line-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px}.line-body h3{font-size:20px}}
