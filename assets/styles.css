@@ -661,7 +661,7 @@ img.wm.wm-lg{height:44px}
 .ph{margin:0;position:relative;background:var(--paper);overflow:hidden}
 .ph img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
 .ph-wide{grid-column:span 2}
-.ph-wide img{aspect-ratio:auto;height:100%;max-height:none}
+.ph-wide img{aspect-ratio:auto;height:100%;max-height:none;object-position:center 55%}
 .ph figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--ink);font-size:10.5px;padding:7px 10px;letter-spacing:.1em}
 .ph-dark{border:1px solid rgba(255,255,255,.15)}
 .two .ph-dark img{aspect-ratio:3/2}
