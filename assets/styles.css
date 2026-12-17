@@ -687,6 +687,8 @@ img.wm.wm-lg{height:44px}
 .hero-photo .btn-line{background:transparent;border-color:#fff;color:#fff}
 .hero-photo .btn-line:hover{background:#fff;border-color:#fff;color:var(--ink)}
 @media (max-width:980px){.hero-photo::before{background:linear-gradient(180deg,rgba(14,22,38,.94) 0%,rgba(14,22,38,.9) 100%)}}
+.hero-photo+.facts{padding-top:40px}
+@media (max-width:640px){.hero-photo+.facts{padding-top:24px}}
 /* home: laboratory + recipe sections */
 .home-lab .lab-facts{margin-top:0}
 @media (min-width:981px){.home-lab .two.top{align-items:stretch}.home-lab .two>.ph img{height:100%;aspect-ratio:auto}}
