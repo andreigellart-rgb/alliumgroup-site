@@ -139,7 +139,14 @@ h2+p,h1+p{margin-top:18px}
 .dark-stats .mono{display:block;margin-top:10px;color:#a9acaf;font-size:10.5px;line-height:1.5}
 .line-wrap{border:1px solid rgba(255,255,255,.18);padding:24px;position:relative}
 .line-pulse{animation:pulse-move 5s linear infinite}
-@keyframes pulse-move{from{transform:translateX(0)}to{transform:translateX(530px)}}
+@keyframes pulse-move{from{transform:translateX(0)}to{transform:translateX(550px)}}
+.lc-belt{stroke-dasharray:4 6;animation:lc-belt 1.2s linear infinite}@keyframes lc-belt{to{stroke-dashoffset:-10}}
+.lc-flow{animation:lc-flow 1.6s linear infinite}@keyframes lc-flow{from{transform:translateX(0)}to{transform:translateX(32px)}}
+.lc-roll{transform-box:fill-box;transform-origin:center;animation:lc-spin 5s linear infinite}.lc-roll2{transform-box:fill-box;transform-origin:center;animation:lc-spin 3s linear infinite reverse}@keyframes lc-spin{to{transform:rotate(360deg)}}
+.lc-jaw-l{animation:lc-jawl 1.6s ease-in-out infinite}.lc-jaw-r{animation:lc-jawr 1.6s ease-in-out infinite}@keyframes lc-jawl{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}@keyframes lc-jawr{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+.lc-led{animation:lc-led 1.6s steps(1) infinite}@keyframes lc-led{0%,50%{opacity:1}50.01%,100%{opacity:.25}}
+.lc-feed,.lc-drop{animation:lc-dash 1s linear infinite}@keyframes lc-dash{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.lc-belt,.lc-flow,.lc-roll,.lc-roll2,.lc-jaw-l,.lc-jaw-r,.lc-led,.lc-feed,.lc-drop{animation:none}}
 .iso{border:1px solid rgba(255,255,255,.25);aspect-ratio:1.35;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,48px);position:relative}
 .iso::after{content:"";position:absolute;right:24px;top:24px;width:56px;height:56px;border:2px solid var(--red);border-radius:50%}
 .iso b{display:block;font-size:clamp(44px,6vw,80px);letter-spacing:-.03em;line-height:.95;color:#fff}
