@@ -98,8 +98,8 @@ h2+p,h1+p{margin-top:18px}
 .facts-row::before{content:"";position:absolute;left:0;right:0;top:-12px;height:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12px);opacity:.35}
 .fact{padding:26px 24px 24px;border-right:1px solid var(--line-2);display:flex;flex-direction:column}
 .fact:last-child{border-right:0}
-.fact dd{order:-1;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:12px}
-.fact dt{color:var(--muted);font-size:10.5px;line-height:1.5}
+.fact .fact-v{order:-1;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:12px}
+.fact .fact-k{color:var(--muted);font-size:10.5px;line-height:1.5}
 .flink{margin-top:12px;color:var(--red);text-decoration:none;font-size:10.5px}
 .flink:hover{text-decoration:underline}
 
