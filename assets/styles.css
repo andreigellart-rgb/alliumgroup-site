@@ -691,7 +691,6 @@ img.wm.wm-lg{height:44px}
 @media (max-width:640px){.hero-photo+.facts{padding-top:24px}}
 /* home: laboratory + recipe sections */
 .home-lab .lab-facts{margin-top:0}
-@media (min-width:981px){.home-lab .two.top{align-items:stretch}.home-lab .two>.ph img{height:100%;aspect-ratio:auto}}
 .lab-line{margin-top:28px;color:var(--muted);font-size:10.5px;line-height:1.8;max-width:none}
 .cards.cards-2{grid-template-columns:1fr 1fr}
 @media (max-width:640px){.cards.cards-2{grid-template-columns:1fr}}
