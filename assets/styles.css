@@ -674,3 +674,22 @@ img.wm.wm-lg{height:44px}
 .substat b{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1}
 .substat .mono{color:var(--muted);font-size:10.5px}
 .bigstat .substat .mono{margin-top:6px}.substat{display:block}
+
+/* home: hero on factory photo */
+.hero-photo{background:var(--navy);color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:0;margin:0;display:block}
+.hero-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-photo::before{z-index:1;background:linear-gradient(90deg,rgba(14,22,38,.96) 0%,rgba(14,22,38,.92) 44%,rgba(14,22,38,.55) 72%,rgba(14,22,38,.32) 100%)}
+.hero-photo .hero-grid{z-index:2}
+.hero-photo h1{color:#fff}
+.hero-photo .lead{color:#dfe3e8}
+.hero-photo .eyebrow{color:#ff6a63}
+.hero-photo .btn-line{background:transparent;border-color:#fff;color:#fff}
+.hero-photo .btn-line:hover{background:#fff;border-color:#fff;color:var(--ink)}
+@media (max-width:980px){.hero-photo::before{background:linear-gradient(180deg,rgba(14,22,38,.94) 0%,rgba(14,22,38,.9) 100%)}}
+/* home: laboratory + recipe sections */
+.home-lab .lab-facts{margin-top:0}
+@media (min-width:981px){.home-lab .two.top{align-items:stretch}.home-lab .two>.ph img{height:100%;aspect-ratio:auto}}
+.lab-line{margin-top:28px;color:var(--muted);font-size:10.5px;line-height:1.8;max-width:none}
+.cards.cards-2{grid-template-columns:1fr 1fr}
+@media (max-width:640px){.cards.cards-2{grid-template-columns:1fr}}

@@ -21,7 +21,9 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/styles.css?v=20261217a">
+<link rel="preload" as="image" href="./assets/photos/kordula-nicotine-pouch-production-lines-800.webp" media="(max-width:640px)" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/photos/kordula-nicotine-pouch-production-lines.webp" media="(min-width:640.1px)" fetchpriority="high">
+<link rel="stylesheet" href="./assets/styles.css?v=20261217b">
 <script defer src="./assets/config.js?v=20261216c"></script>
 <script defer src="./assets/site.js?v=20261216c"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "ALLIUM GROUP", "url": "https://alliumgroup.eu/", "email": "contact@alliumgroup.eu", "brand": [{"@type": "Brand", "name": "GARANT"}], "subOrganization": {"@type": "Organization", "name": "KORDULA", "legalName": "UAB Kordula", "url": "https://kordula.lt/", "vatID": "LT100013073110", "address": {"@type": "PostalAddress", "addressCountry": "LT"}}, "legalName": "OÜ ALLIUM EST", "vatID": "EE101078410", "foundingDate": "2006-06-15", "identifier": {"@type": "PropertyValue", "propertyID": "Registry code (EE)", "value": "11267835"}, "address": {"@type": "PostalAddress", "addressLocality": "Kohtla-Järve", "addressRegion": "Ida-Viru", "addressCountry": "EE"}, "sameAs": ["https://ariregister.rik.ee/eng/company/11267835"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "name": "Andrei Gellart", "email": "andrei@alliumgroup.eu", "telephone": "+372 5610 3242"}, "employee": {"@type": "Person", "name": "Andrei Gellart", "jobTitle": "Head of Business Development", "email": "andrei@alliumgroup.eu", "telephone": "+372 5610 3242", "image": "https://alliumgroup.eu/assets/andrei.webp", "sameAs": ["https://www.linkedin.com/in/gellart/"]}}</script>
@@ -48,24 +50,17 @@
 </header>
 <main id="main">
 
-<section class="hero" data-block="H01">
+<section class="hero hero-photo" data-block="H01">
+  <picture class="hero-bg">
+    <source media="(max-width:640px)" srcset="./assets/photos/kordula-nicotine-pouch-production-lines-800.webp">
+    <img src="./assets/photos/kordula-nicotine-pouch-production-lines.webp" width="1600" height="679" alt="Automated nicotine pouch production lines in the KORDULA factory, Lithuania" loading="eager" fetchpriority="high" decoding="async">
+  </picture>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow mono">OEM &amp; PRIVATE LABEL · MANUFACTURED IN LITHUANIA</p>
       <h1>Pouch manufacturing for your brand</h1>
       <p class="lead">ALLIUM GROUP brings together KORDULA, our manufacturing facility in Lithuania, and GARANT, our own brand. We help brand owners and distributors develop and manufacture oral pouches under their own brand.</p>
       <div class="btns"><a class="btn btn-red" href="./contact/?intent=quote&amp;from=home"><span>Request a Quote</span><i aria-hidden="true">→</i></a><a class="btn btn-line" href="./products/"><span>Explore OEM Products</span><i aria-hidden="true">→</i></a></div>
-    </div>
-    <div class="hero-plate" aria-hidden="true">
-      <div class="group-map">
-        <span class="cm tl"></span><span class="cm tr"></span><span class="cm bl"></span><span class="cm br"></span>
-        <div class="gm-top"><div class="badge mid"><div class="bw"><img src="./assets/allium-badge.webp" alt="" width="160" height="160"></div></div></div>
-        <div class="gm-lines"></div>
-        <div class="gm-row">
-          <div class="gm-node"><div class="badge small"><div class="bw"><img src="./assets/kordula-avatar.webp" alt="" width="160" height="160"></div></div><span class="mono">KORDULA</span><small>Manufacturing · Lithuania</small></div>
-          <div class="gm-node"><div class="gm-garant"><img class="can1" src="./assets/garant-can.webp" alt="GARANT nicotine pouch can" width="160" height="160"></div><span class="mono">GARANT</span><small>Own brand</small></div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -119,9 +114,20 @@
   </div>
 </section>
 
-<section class="sec "  data-block="H04">
+<section class="sec " data-block="H03R">
   <div class="wrap sec-grid">
     <div class="rail" aria-hidden="true"><span class="rail-n">02</span><span class="rail-line"></span></div>
+    <div class="sec-body">
+  <div class="split"><div><h2>A recipe developed for your brand</h2></div></div>
+  <div class="cards cards-2"><article class="card"><span class="mono card-n">A</span><h3>Developed to your brief</h3><p>Our laboratory develops the flavour to your brief — mint, menthol, berry, fruit or your own idea — and tunes sweetness, cooling, nicotine strength and pouch format until the samples match what you want.</p></article><article class="card"><span class="mono card-n">B</span><h3>Yours only</h3><p>A recipe developed for your brand is made only for you and is never offered to other clients. In the same way, we do not produce GARANT recipes for private label. NDA on request.</p></article></div>
+  <div class="btns"><a class="btn btn-line" href="./contact/?intent=quote&amp;from=home-recipe"><span>Discuss your recipe</span><i aria-hidden="true">→</i></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec "  data-block="H04">
+  <div class="wrap sec-grid">
+    <div class="rail" aria-hidden="true"><span class="rail-n">03</span><span class="rail-line"></span></div>
     <div class="sec-body">
   <div class="split"><div><h2>Who we work with</h2></div><div class="btns end"><a class="btn btn-line" href="./contact/?intent=quote&amp;from=home"><span>Discuss Your Project</span><i aria-hidden="true">→</i></a></div></div>
   <div class="cards three"><article class="card"><span class="mono card-n">A</span><h3>New brands</h3><p>Define your first product, packaging and production order.</p></article><article class="card"><span class="mono card-n">B</span><h3>Existing brands</h3><p>Add a product line or a second manufacturing partner.</p></article><article class="card"><span class="mono card-n">C</span><h3>Distributors</h3><p>Build an own-label range for your markets.</p></article></div></div>
@@ -130,7 +136,7 @@
 
 <section class="sec "  data-block="H05">
   <div class="wrap sec-grid">
-    <div class="rail" aria-hidden="true"><span class="rail-n">03</span><span class="rail-line"></span></div>
+    <div class="rail" aria-hidden="true"><span class="rail-n">04</span><span class="rail-line"></span></div>
     <div class="sec-body">
   <div class="split"><div><h2>From brief to packed order</h2></div><div class="btns end"><a class="btn btn-line" href="./oem-manufacturing/"><span>How OEM Manufacturing Works</span><i aria-hidden="true">→</i></a></div></div>
   
@@ -142,7 +148,7 @@
 
 <section class="sec dark"  data-block="H06">
   <div class="wrap sec-grid">
-    <div class="rail" aria-hidden="true"><span class="rail-n">04</span><span class="rail-line"></span></div>
+    <div class="rail" aria-hidden="true"><span class="rail-n">05</span><span class="rail-line"></span></div>
     <div class="sec-body">
   <div class="two">
     <div>
@@ -167,9 +173,23 @@
   </div>
 </section>
 
+<section class="sec home-lab" data-block="H06L">
+  <div class="wrap sec-grid">
+    <div class="rail" aria-hidden="true"><span class="rail-n">06</span><span class="rail-line"></span></div>
+    <div class="sec-body">
+  <div class="split"><div><p class="mono kicker">Quality control</p><h2>Tested in our own laboratory</h2><p>Every batch is checked in KORDULA’s in-house laboratory before it leaves the factory.</p></div><div class="btns end"><a class="btn btn-line" href="./production-quality/"><span>How we test</span><i aria-hidden="true">→</i></a></div></div>
+  <div class="two top">
+    <div class="lab-facts"><div><span class="mono">01</span><h3>Nicotine content</h3><p>HPLC analysis of every batch.</p></div><div><span class="mono">02</span><h3>Moisture and pH</h3><p>Measured to keep every batch stable and consistent.</p></div><div><span class="mono">03</span><h3>Shelf life</h3><p>12-month stability testing following CORESTA Guide No.&nbsp;35.</p></div><div><span class="mono">04</span><h3>Documents</h3><p>Certificate of Analysis and Safety Data Sheet with every shipment.</p></div></div>
+    <figure class="ph"><img src="./assets/photos/kordula-laboratory-chromatography-analysis-800.webp" srcset="./assets/photos/kordula-laboratory-chromatography-analysis-800.webp 800w, ./assets/photos/kordula-laboratory-chromatography-analysis.webp 1600w" sizes="(max-width:980px) 100vw, 50vw" width="800" height="498" alt="HPLC analysis of nicotine content in pouch batches at the KORDULA quality control laboratory" loading="lazy" decoding="async"><figcaption class="mono">HPLC nicotine analysis</figcaption></figure>
+  </div>
+  <p class="mono lab-line">ISO 9001:2015 certified QMS · Manufacturing licence No.&nbsp;11L-7G · EU Tobacco Track &amp; Trace · Data Matrix serialization on request</p>
+    </div>
+  </div>
+</section>
+
 <section class="sec "  data-block="H07">
   <div class="wrap sec-grid">
-    <div class="rail" aria-hidden="true"><span class="rail-n">05</span><span class="rail-line"></span></div>
+    <div class="rail" aria-hidden="true"><span class="rail-n">07</span><span class="rail-line"></span></div>
     <div class="sec-body">
   <div class="brand-band">
     <div class="brand-mark"><img class="cans " src="./assets/garant-cans.webp" width="645" height="318" alt="GARANT nicotine pouch cans: Main Line, Extreme and Prime Collection"><span class="mono">5 product lines</span></div>
@@ -185,7 +205,7 @@
 
 <section class="sec " id="brief" data-block="H08">
   <div class="wrap sec-grid">
-    <div class="rail" aria-hidden="true"><span class="rail-n">06</span><span class="rail-line"></span></div>
+    <div class="rail" aria-hidden="true"><span class="rail-n">08</span><span class="rail-line"></span></div>
     <div class="sec-body">
   <div class="form-wrap">
     <div class="form-intro"><h2>Tell us what you want to produce</h2><p>Share your target market, estimated volume and product idea. We will come back with the next step.</p><p class="direct">Or write to <a href="mailto:contact@alliumgroup.eu">contact@alliumgroup.eu</a></p></div>
