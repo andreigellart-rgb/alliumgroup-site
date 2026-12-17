@@ -18,9 +18,12 @@
   if (wa) {
     let closed = false;
     try { closed = sessionStorage.getItem('wa-closed') === '1'; } catch (e) {}
-    if (!closed) setTimeout(() => { wa.hidden = false; requestAnimationFrame(() => wa.classList.add('on')); }, +wa.dataset.delay || 5000);
+    const fab = document.getElementById('wa-fab');
+    const showFab = () => { if (fab) { fab.hidden = false; requestAnimationFrame(() => fab.classList.add('on')); } };
+    if (closed) showFab();
+    else setTimeout(() => { wa.hidden = false; requestAnimationFrame(() => wa.classList.add('on')); }, +wa.dataset.delay || 5000);
     wa.querySelector('.wa-x').addEventListener('click', () => {
-      wa.classList.remove('on'); setTimeout(() => { wa.hidden = true; }, 250);
+      wa.classList.remove('on'); setTimeout(() => { wa.hidden = true; showFab(); }, 250);
       try { sessionStorage.setItem('wa-closed', '1'); } catch (e) {}
     });
   }
