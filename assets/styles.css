@@ -735,3 +735,10 @@ img.wm.wm-lg{height:44px}
 .garant-cta .btns{margin-top:26px}
 .see-factory{display:inline-block;margin-top:18px}
 @media (max-width:640px){.line-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px}.line-body h3{font-size:20px}}
+
+/* Factory presentation links */
+.doc-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:22px}
+.doc-links .flink{margin-top:0}
+.doc-links .flink-sm{font-size:9.5px;color:var(--muted)}
+.doc-links .flink-sm:hover{color:var(--red)}
+.cpanel .doc-links{margin-top:18px}
