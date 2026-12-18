@@ -219,4 +219,18 @@
       cform.hidden = true; calt.hidden = true; cdone.hidden = false; cdone.focus();
     });
   }
+
+  /* ---------- blog: "Contents" built from the article's H2s (shown when there are 3 or more) ---------- */
+  const tocEl = document.querySelector('.toc'), postBody = document.querySelector('.post-body');
+  if (tocEl && postBody) {
+    const hs = [...postBody.querySelectorAll('h2')];
+    if (hs.length >= 3) {
+      const ol = tocEl.querySelector('ol');
+      hs.forEach(h => {
+        if (!h.id) { let id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section'; while (document.getElementById(id)) id += '-2'; h.id = id; }
+        const li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li);
+      });
+      tocEl.hidden = false;
+    }
+  }
 })();
