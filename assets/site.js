@@ -214,7 +214,7 @@
       if (!emailOk(v)) { cshow((T.validation || {}).email || 'Please enter a valid email address.'); cemail.focus(); return; }
       const mobile = matchMedia('(max-width:640px)').matches;
       const file = mobile ? '/assets/docs/kordula-presentation-mobile.pdf' : '/assets/docs/kordula-presentation.pdf';
-      sendLead('catalogue', { leadId: catId, email: v, phone: cform.elements.phone.value.trim(), intent: 'catalogue', source: location.pathname.replace(/\//g, '') || 'home', direction: 'Catalogue download', message: 'Requested the KORDULA factory presentation (PDF' + (mobile ? ', mobile version' : '') + ')' });
+      sendLead('catalogue', { leadId: catId, email: v, intent: 'catalogue', source: location.pathname.replace(/\//g, '') || 'home', direction: 'Catalogue download', message: 'Requested the KORDULA factory presentation (PDF' + (mobile ? ', mobile version' : '') + ')' });
       window.open(file, '_blank', 'noopener');
       cform.hidden = true; calt.hidden = true; cdone.hidden = false; cdone.focus();
     });

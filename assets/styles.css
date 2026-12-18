@@ -759,7 +759,10 @@ img.wm.wm-lg{height:44px}
 .cs-m{display:none!important}
 .cat-form .fsubmit{margin-top:6px}
 .cat-alt{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.cat-alt a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.cat-alt p{font-size:14px;color:var(--muted)}
+.cat-wa{display:inline-flex;margin-top:12px;padding:0 20px}
+.cat-wa svg{color:#25d366}
+.cat-wa:hover svg{color:#fff}
 .cat-done{margin-top:22px}
 .cat-done:focus{outline:none}
 .cat-done h3{font-size:20px}
@@ -778,6 +781,7 @@ img.wm.wm-lg{height:44px}
   .cat-body h2{font-size:24px}
   .cat-form .fsubmit{flex-direction:column;align-items:stretch}
   .cat-form .fsubmit .btn,.cat-done .btn{width:100%;justify-content:space-between}
+  .cat-wa{display:flex}
 }
 .hero-photo .hero-link{display:inline-block;margin-top:22px;color:#fff;font-size:11px}
 .hero-photo .hero-link:hover{color:#ff6a63}
