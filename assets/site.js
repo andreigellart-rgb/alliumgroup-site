@@ -21,7 +21,11 @@
     const fab = document.getElementById('wa-fab');
     const showFab = () => { if (fab) { fab.hidden = false; requestAnimationFrame(() => fab.classList.add('on')); } };
     if (closed) showFab();
-    else setTimeout(() => { wa.hidden = false; requestAnimationFrame(() => wa.classList.add('on')); }, +wa.dataset.delay || 5000);
+    else {
+      const showBar = () => { wa.hidden = false; requestAnimationFrame(() => wa.classList.add('on')); };
+      // If the cookie banner is still open, the chat bar waits until it is answered, so the two never overlap.
+      setTimeout(() => { if (document.documentElement.classList.contains('ck-open')) document.addEventListener('allium:consent', showBar, { once: true }); else showBar(); }, +wa.dataset.delay || 5000);
+    }
     wa.querySelector('.wa-x').addEventListener('click', () => {
       wa.classList.remove('on'); setTimeout(() => { wa.hidden = true; showFab(); }, 250);
       try { sessionStorage.setItem('wa-closed', '1'); } catch (e) {}
@@ -82,16 +86,40 @@
 
   // Partial-lead hook. Sends only after the visitor presses Continue / Send, never while typing.
   // Off until CFG.form.leadEndpoint is set (see config.js). Nothing is kept in the browser.
+  // Returns true when the request was handed to the browser (sendBeacon queued / fetch started).
   function sendLead(stage, data) {
     const url = CFG.form && CFG.form.leadEndpoint;
-    if (!url || CFG.form.mode === 'preview') return;
+    if (!url || CFG.form.mode === 'preview') return false;
     const clean = {}; Object.keys(data).forEach(k => { if (data[k]) clean[k] = data[k]; });
     const body = JSON.stringify(Object.assign({ event: 'lead', stage, site: location.hostname.replace(/^www\./, ''), page: location.pathname }, clean));
     try {
-      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return true;
       fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body });
-    } catch (e) {}
+      return true;
+    } catch (e) { return false; }
   }
+
+  /* ---------- analytics events (GA4; gtag and consent come from consent.js) ---------- */
+  // Only event names and non-personal parameters go to GA: never a name, email, phone, company or message text.
+  function track(name, params) {
+    try {
+      if (typeof window.gtag !== 'function') return false;
+      const p = Object.assign({}, params || {});
+      if (window.ALLIUM_CONSENT && window.ALLIUM_CONSENT.debug) p.debug_mode = true;
+      window.gtag('event', name, p); return true;
+    } catch (e) { return false; }
+  }
+  window.alliumTrack = track;
+  // WhatsApp / email / phone clicks anywhere on the page. link_location: data-track-location on an ancestor, else the block the link sits in.
+  const LOCS = [['[data-track-location]', el => el.dataset.trackLocation], ['.cat', 'catalogue_popup'], ['#wa-fab', 'wa_fab'], ['.wa', 'chat_bar'], ['.ftr', 'footer'], ['.pcard', 'contact_card'], ['.cinfo', 'contact_info'], ['.form-intro', 'form_intro'], ['.fresult', 'form_result'], ['[data-block="privacy"]', 'privacy'], ['.hdr', 'header'], ['.hero', 'hero']];
+  const linkLocation = a => { for (const [sel, v] of LOCS) { const el = a.closest(sel); if (el) return typeof v === 'function' ? v(el) : v; } return 'body'; };
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    const h = a.getAttribute('href') || '';
+    const name = /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h) ? 'whatsapp_click' : /^mailto:/i.test(h) ? 'email_click' : /^tel:/i.test(h) ? 'phone_click' : null;
+    if (name) track(name, { link_location: linkLocation(a), link_page: location.pathname });
+  });
 
   document.querySelectorAll('form.enq').forEach(form => {
     const el = n => form.elements[n];
@@ -150,7 +178,11 @@
     };
     form.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
       if (!valid(cur)) return;
-      sendLead(cur === 1 ? 'step1' : 'step2', collect());
+      const d = collect();
+      if (sendLead(cur === 1 ? 'step1' : 'step2', d)) {
+        if (cur === 1) track('form_start', { form_location: location.pathname, lead_direction: d.direction || '(not set)' });
+        else track('form_step', { form_location: location.pathname, step: 2 });
+      }
       go(cur + 1);
     }));
     form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => go(cur - 1)));
@@ -159,7 +191,7 @@
       if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < 3) { e.preventDefault(); steps[cur - 1].querySelector('[data-next]').click(); }
     });
 
-    let busy = false;
+    let busy = false, leadTracked = false;
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
       if (busy) return;
@@ -171,6 +203,15 @@
       sendLead('complete', data);
       const res = await submitEnquiry(data);
       busy = false; btn.disabled = false;
+      // generate_lead once per enquiry: in mailto mode when the email opens, in production mode only after the server confirmed.
+      if ((res.status === 'mailto' || res.status === 'ok') && !leadTracked) {
+        leadTracked = true;
+        const lp = { form_location: location.pathname, lead_direction: data.direction || '(not set)', currency: 'EUR', value: 1 };
+        if (data.volume) lp.lead_volume = data.volume;
+        if (data.projectType) lp.project_type = data.projectType;
+        if (res.status === 'mailto') lp.method = 'mailto';
+        track('generate_lead', lp);
+      }
 
       const out = form.querySelector('.fresult');
       out.classList.remove('warn', 'ok');
@@ -214,10 +255,51 @@
       if (!emailOk(v)) { cshow((T.validation || {}).email || 'Please enter a valid email address.'); cemail.focus(); return; }
       const mobile = matchMedia('(max-width:640px)').matches;
       const file = mobile ? '/assets/docs/kordula-presentation-mobile.pdf' : '/assets/docs/kordula-presentation.pdf';
-      sendLead('catalogue', { leadId: catId, email: v, intent: 'catalogue', source: location.pathname.replace(/\//g, '') || 'home', direction: 'Catalogue download', message: 'Requested the KORDULA factory presentation (PDF' + (mobile ? ', mobile version' : '') + ')' });
+      const queued = sendLead('catalogue', { leadId: catId, email: v, intent: 'catalogue', source: location.pathname.replace(/\//g, '') || 'home', direction: 'Catalogue download', message: 'Requested the KORDULA factory presentation (PDF' + (mobile ? ', mobile version' : '') + ')' });
+      if (queued) track('request_catalogue', { form_location: 'catalogue_popup' });
       window.open(file, '_blank', 'noopener');
       cform.hidden = true; calt.hidden = true; cdone.hidden = false; cdone.focus();
     });
+  }
+
+  /* ---------- cookie banner (Consent Mode v2; storage and gtag calls live in consent.js) ---------- */
+  const CK = window.ALLIUM_CONSENT;
+  if (CK && CK.id) {
+    const root = document.documentElement;
+    const box = document.createElement('aside');
+    box.className = 'ck'; box.id = 'ck'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'ck-h'); box.setAttribute('aria-describedby', 'ck-p');
+    box.innerHTML = '<div class="ck-in"><p class="mono ck-k" id="ck-h">Cookies</p>'
+      + '<p id="ck-p">We use cookies for analytics and to measure our advertising. Nothing is set until you choose. <a href="/privacy/#cookies">Privacy Notice</a></p>'
+      + '<div class="ck-set" id="ck-set" hidden>'
+      + '<label class="ck-opt"><input type="checkbox" role="switch" name="analytics"><span><b>Analytics</b><small>Google Analytics: visits and pages viewed, as anonymous statistics.</small></span></label>'
+      + '<label class="ck-opt"><input type="checkbox" role="switch" name="ads"><span><b>Advertising</b><small>Measuring whether our advertising brings visitors to the site.</small></span></label>'
+      + '</div><div class="ck-btns">'
+      + '<button type="button" class="ck-btn" data-ck="accept">Accept all</button>'
+      + '<button type="button" class="ck-btn" data-ck="reject">Reject all</button>'
+      + '<button type="button" class="ck-btn" data-ck="settings" aria-expanded="false" aria-controls="ck-set">Settings</button>'
+      + '<button type="button" class="ck-btn" data-ck="save" hidden>Save</button></div></div>';
+    document.body.appendChild(box);
+    const set = box.querySelector('.ck-set'), bSet = box.querySelector('[data-ck=settings]'), bSave = box.querySelector('[data-ck=save]');
+    const cb = n => box.querySelector('input[name=' + n + ']');
+    const open = focus => {
+      const c = CK.read();
+      cb('analytics').checked = !!(c && c.analytics); cb('ads').checked = !!(c && c.ads);
+      set.hidden = true; bSet.hidden = false; bSet.setAttribute('aria-expanded', 'false'); bSave.hidden = true;
+      box.hidden = false; root.classList.add('ck-open');
+      if (focus) box.querySelector('[data-ck=accept]').focus();
+    };
+    const choose = c => { CK.save(c); box.hidden = true; root.classList.remove('ck-open'); document.dispatchEvent(new CustomEvent('allium:consent')); };
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-ck]'); if (!b) return;
+      const k = b.dataset.ck;
+      if (k === 'accept') choose({ analytics: true, ads: true });
+      else if (k === 'reject') choose({ analytics: false, ads: false });
+      else if (k === 'settings') { set.hidden = false; bSet.hidden = true; bSet.setAttribute('aria-expanded', 'true'); bSave.hidden = false; cb('analytics').focus(); }
+      else if (k === 'save') choose({ analytics: cb('analytics').checked, ads: cb('ads').checked });
+    });
+    document.querySelectorAll('[data-cookie-settings]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(true); }));
+    if (!CK.read()) open(false);
   }
 
   /* ---------- blog: "Contents" built from the article's H2s (shown when there are 3 or more) ---------- */

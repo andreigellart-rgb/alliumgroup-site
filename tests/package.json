@@ -1,0 +1,8 @@
+{
+  "name": "alliumgroup-site-tests",
+  "private": true,
+  "type": "module",
+  "description": "Browser checks for alliumgroup.eu (GA4 consent, cookie banner, events). Run: npm install && npm test",
+  "scripts": { "test": "node check.mjs" },
+  "dependencies": { "puppeteer-core": "^23.11.1" }
+}
