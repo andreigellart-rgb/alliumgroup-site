@@ -192,4 +192,31 @@
       out.hidden = false; out.focus();
     });
   });
+
+  /* ---------- catalogue dialog (home hero, /kordula/, /contact/) ---------- */
+  // Collects an email before opening the factory presentation. The contact goes to the same
+  // lead endpoint as the enquiry form (stage "catalogue"); the PDF opens in a new tab.
+  const cat = document.getElementById('cat');
+  if (cat && typeof cat.showModal === 'function') {
+    const cform = cat.querySelector('.cat-form'), cdone = cat.querySelector('.cat-done'), calt = cat.querySelector('.cat-alt');
+    const cemail = cform.elements.email, cerr = cat.querySelector('#cat-email-err');
+    const catId = newId();
+    const cshow = m => { cerr.textContent = m; cerr.hidden = !m; cemail.setAttribute('aria-invalid', m ? 'true' : 'false'); };
+    document.querySelectorAll('[data-catalogue]').forEach(b => b.addEventListener('click', e => {
+      e.preventDefault(); cat.showModal(); setTimeout(() => { if (!cform.hidden) cemail.focus({ preventScroll: true }); }, 50);
+    }));
+    cat.querySelectorAll('[data-cat-close]').forEach(b => b.addEventListener('click', () => cat.close()));
+    cat.addEventListener('click', e => { if (e.target === cat) cat.close(); });
+    cemail.addEventListener('input', () => { if (cemail.getAttribute('aria-invalid') === 'true' && emailOk(cemail.value.trim())) cshow(''); });
+    cform.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = cemail.value.trim();
+      if (!emailOk(v)) { cshow((T.validation || {}).email || 'Please enter a valid email address.'); cemail.focus(); return; }
+      const mobile = matchMedia('(max-width:640px)').matches;
+      const file = mobile ? '/assets/docs/kordula-presentation-mobile.pdf' : '/assets/docs/kordula-presentation.pdf';
+      sendLead('catalogue', { leadId: catId, email: v, phone: cform.elements.phone.value.trim(), intent: 'catalogue', source: location.pathname.replace(/\//g, '') || 'home', direction: 'Catalogue download', message: 'Requested the KORDULA factory presentation (PDF' + (mobile ? ', mobile version' : '') + ')' });
+      window.open(file, '_blank', 'noopener');
+      cform.hidden = true; calt.hidden = true; cdone.hidden = false; cdone.focus();
+    });
+  }
 })();
