@@ -885,7 +885,11 @@ html.ck-open .wa-fab{opacity:0;pointer-events:none}
 
 /* nicotine-free site */
 .pgrid.nf-two{grid-template-columns:1fr 1fr}
+.nf-cans{margin-top:56px}
+.nf-cans>p:not(.kicker){margin:10px 0 20px}
+.nf-cans .pcard img{width:100%;height:auto}
+.nf-now{background:var(--navy);border-color:var(--navy);color:#fff}
 .nf-own{margin-top:14px}
 .nf-own .line-body>.kicker{font-size:11.5px;margin:0 0 8px}
 [id]{scroll-margin-top:90px}
-@media (max-width:640px){.pgrid.nf-two{grid-template-columns:1fr}}
+@media (max-width:640px){.pgrid.nf-two{grid-template-columns:1fr}.nf-cans .pgrid.four{grid-template-columns:1fr 1fr}.nf-cans .pcard{padding:14px}}
