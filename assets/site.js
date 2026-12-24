@@ -334,6 +334,33 @@
   }
 
   /* ---------- blog: "Contents" built from the article's H2s (shown when there are 3 or more) ---------- */
+  /* ---------- "Ask ChatGPT" on blog articles: opens ChatGPT with a ready prompt ---------- */
+  const AI = CFG.askAi;
+  const aiLinks = document.querySelectorAll('[data-ask-ai]');
+  if (AI && aiLinks.length) {
+    const canon = document.querySelector('link[rel="canonical"]');
+    const url = (canon && canon.href) || location.href.split(/[?#]/)[0];
+    const prompt = AI.prompt.replace('{url}', url).replace('{whatsapp}', AI.whatsapp);
+    const aiParams = loc => ({ ai_location: loc, link_page: location.pathname });
+    aiLinks.forEach(a => {
+      a.href = AI.chatgptUrl + encodeURIComponent(prompt);
+      a.addEventListener('click', () => track('ai_button_click', aiParams(a.dataset.askAi)));
+    });
+    const box = document.querySelector('.ai-box');
+    if (box && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { track('ai_button_view', aiParams('bottom')); io.disconnect(); } }, { threshold: 0.5 });
+      io.observe(box);
+    }
+    document.querySelectorAll('[data-ask-ai-copy]').forEach(b => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(prompt); } catch (e) {
+        const t = document.createElement('textarea'); t.value = prompt; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e2) {} t.remove();
+      }
+      const n = b.closest('.ai-box').querySelector('.ai-note'); if (n && AI.copied) n.textContent = AI.copied;
+      track('ai_prompt_copy', aiParams('bottom'));
+    }));
+  }
+
   const tocEl = document.querySelector('.toc'), postBody = document.querySelector('.post-body');
   if (tocEl && postBody) {
     const hs = [...postBody.querySelectorAll('h2')];

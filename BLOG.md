@@ -41,3 +41,6 @@
 - Стили блога — блок `/* Blog */` в конце `assets/styles.css` (`.posts`, `.post-card`, `.post-wrap`, `.toc`, `.post-body`, `.takeaway`, `.tbl-wrap`, `.post-cta`, `.post-links`).
 - Сборка Contents — блок `blog: "Contents"` в конце `assets/site.js`.
 - Пункт «Blog» в шапке, мобильном меню и футере продублирован во всех страницах: правится во всех одинаково.
+
+## «Ask ChatGPT» в статье
+В шаблоне уже есть ссылка под датой (`data-ask-ai="top"`) и блок `.ai-box` в конце статьи (`data-ask-ai="bottom"`). Ничего настраивать не нужно: `site.js` сам подставляет адрес статьи из `canonical` в запрос. Текст запроса и ссылка WhatsApp лежат в `assets/config.js`, ключ `askAi`. События GA: `ai_button_view`, `ai_button_click`, `ai_prompt_copy`.
