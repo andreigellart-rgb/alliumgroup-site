@@ -893,14 +893,3 @@ html.ck-open .wa-fab{opacity:0;pointer-events:none}
 .qq .btn{min-height:48px;white-space:nowrap}
 @media (max-width:1100px){.qq{grid-template-columns:1fr 1fr}.qq-title{grid-column:1/-1}.qq .btn{justify-content:space-between}}
 @media (max-width:640px){.qq{grid-template-columns:1fr;padding:20px 16px}.qq-title{grid-column:auto}}
-
-/* "Ask ChatGPT" on blog articles */
-.ai-top{margin-top:22px;max-width:none}
-.ai-top .btn{min-height:42px;padding:0 16px;font-size:14px}
-.ai-box .btn,.ai-top .btn{text-decoration:none}
-.ai-box{margin-top:48px;padding:clamp(22px,3vw,32px);background:var(--paper);border-left:4px solid var(--navy)}
-.post-body .ai-box>*+*{margin-top:12px}
-.ai-box-t{font-weight:800;font-size:20px;color:var(--ink)}
-.ai-box-b{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:18px!important}
-.ai-copy{background:none;border:0;padding:8px 0;cursor:pointer;color:var(--ink-2)}
-.ai-note{color:var(--muted)}
