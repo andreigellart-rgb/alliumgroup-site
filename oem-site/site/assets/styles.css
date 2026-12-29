@@ -937,3 +937,14 @@ html.ck-open .wa-fab{opacity:0;pointer-events:none}
 .cert-h{margin-top:48px}
 .slip-grid.certs{margin-top:20px}
 .certs .term b{font-size:clamp(24px,2.2vw,30px)}
+
+/* LinkedIn button (own markup, no third-party script) */
+.li-btn,.ftr-co .li-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:14px 0 0;padding:0 16px 0 12px;background:#0a66c2;color:#fff;font-weight:700;font-size:14px;text-decoration:none;transition:background .15s}
+.li-btn:hover,.ftr-co .li-btn:hover{background:#004182;color:#fff}
+.li-btn svg{flex:none;width:18px;height:18px}
+.ftr-co .li-btn span{margin:0;color:inherit;font-weight:inherit}
+.li-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.pbtns .li-btn{grid-column:1/-1;justify-content:center;min-height:46px;margin:0;font-size:15px}
+.post-meta .li-by{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none}
+.post-meta .li-by svg{width:15px;height:15px}
+.post-meta .li-by:hover b{text-decoration:underline;text-underline-offset:3px}
