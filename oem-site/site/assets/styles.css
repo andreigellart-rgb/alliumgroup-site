@@ -921,3 +921,14 @@ html.ck-open .wa-fab{opacity:0;pointer-events:none}
 @media (min-width:981px){.hero.hero-photo{padding:52px 0 48px}}
 @media (max-width:760px){.topbar-mail{display:none}}
 @media (max-width:640px){.topbar-in{flex-wrap:wrap;gap:0 16px;padding-top:4px;padding-bottom:4px}.topbar a{line-height:32px}.topbar-note{font-size:9.5px}.facts .qq{margin-bottom:32px}}
+
+/* quick quote: light card, set apart from the dark hero */
+.facts .qq{margin:40px 0 44px;padding:26px 28px;background:var(--paper);color:var(--ink);border:1px solid var(--line-2);border-top:4px solid var(--red)}
+.facts .qq .qq-title{color:var(--ink)}
+.facts .qq .qq-title .mono,.facts .qq .qq-note{color:#535a69}
+.facts .qq .fld label,.facts .qq .qq-note a{color:var(--ink)}
+.facts .qq .fld input,.facts .qq .fld select{background-color:#fff;border-color:#a9afbc}
+.facts .qq .fld [aria-invalid="true"]{border-color:#b3261e}
+.facts .qq .ferr{color:#b3261e}
+@media (max-width:640px){.facts .qq{margin:24px 0 32px;padding:22px 16px}}
+@media (min-width:1101px){.facts .qq{align-items:start}.facts .qq .btn{margin-top:27px}.facts .qq .qq-title{align-self:start;margin-top:28px}}
