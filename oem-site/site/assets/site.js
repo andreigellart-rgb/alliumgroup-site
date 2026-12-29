@@ -48,11 +48,11 @@
     if (mode === 'preview') return { status: 'preview' };
     if (mode === 'mailto') {
       // No server yet: open the visitor's email app with the enquiry ready to send.
-      const order = ['direction', 'name', 'company', 'email', 'phone', 'market', 'volume', 'wholesale', 'launch', 'flavour', 'packaging', 'found', 'message'];
+      const order = ['direction', 'name', 'company', 'email', 'phone', 'market', 'volume', 'wholesale', 'launch', 'strength', 'flavour', 'packaging', 'found', 'message'];
       const meta = ['intent', 'source', 'from', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
       const line = k => data[k] ? `${LABELS[k] || k}: ${data[k]}` : '';
       const body = order.map(line).filter(Boolean).join('\n') + '\n\n' + meta.map(line).filter(Boolean).join('\n');
-      const subject = `Enquiry (nicotine-free site): ${data.direction || 'General'} · ${data.company || data.name || ''}`;
+      const subject = `Enquiry from alliumgroup-oem.eu: ${data.direction || 'General'} · ${data.company || data.name || ''}`;
       const to = CFG.salesEmail || CFG.contactEmail;
       const cc = CFG.salesEmail ? `&cc=${encodeURIComponent(CFG.contactEmail)}` : '';
       const href = `mailto:${to}?subject=${encodeURIComponent(subject)}${cc}&body=${encodeURIComponent(body)}`;
@@ -79,7 +79,7 @@
   try { utm = JSON.parse(sessionStorage.getItem('utm') || '{}'); } catch (e) { utm = {}; }
   if (UTM.some(k => qs.get(k))) { utm = {}; UTM.forEach(k => { if (qs.get(k)) utm[k] = qs.get(k).slice(0, 120); }); try { sessionStorage.setItem('utm', JSON.stringify(utm)); } catch (e) {} }
 
-  const LABELS = { email: 'Email', direction: 'Enquiry about', name: 'Name', company: 'Company / brand', market: 'Target market(s)', phone: 'Phone / WhatsApp', volume: 'Estimated volume', wholesale: 'Expected wholesale volume', launch: 'Planned launch', flavour: 'Flavours', packaging: 'Packaging', found: 'How they found us', message: 'Project', intent: 'Intent', source: 'Source page', from: 'Came from', utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign', utm_term: 'utm_term', utm_content: 'utm_content' };
+  const LABELS = { email: 'Email', direction: 'Enquiry about', name: 'Name', company: 'Company / brand', market: 'Target market(s)', phone: 'Phone / WhatsApp', volume: 'Estimated volume', wholesale: 'Expected wholesale volume', launch: 'Planned launch', strength: 'Nicotine strength', flavour: 'Flavours', packaging: 'Packaging', found: 'How they found us', message: 'Project', intent: 'Intent', source: 'Source page', from: 'Came from', utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign', utm_term: 'utm_term', utm_content: 'utm_content' };
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -201,7 +201,7 @@
       busy = true;
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       // The lead endpoint only shows the fields it knows, so the newer step 3 answers also travel at the top of "message".
-      const extra = ['launch', 'flavour', 'packaging', 'found'].filter(k => data[k]).map(k => `${LABELS[k]}: ${data[k]}`);
+      const extra = ['launch', 'strength', 'flavour', 'packaging', 'found'].filter(k => data[k]).map(k => `${LABELS[k]}: ${data[k]}`);
       sendLead('complete', Object.assign({}, data, { message: extra.concat(data.message || []).join('\n') }));
       const res = await submitEnquiry(data);
       busy = false; btn.disabled = false;
