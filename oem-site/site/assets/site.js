@@ -22,7 +22,13 @@
     const showFab = () => { if (fab) { fab.hidden = false; requestAnimationFrame(() => fab.classList.add('on')); } };
     if (closed) showFab();
     else {
-      const showBar = () => { wa.hidden = false; requestAnimationFrame(() => wa.classList.add('on')); };
+      const openBar = () => { wa.hidden = false; requestAnimationFrame(() => wa.classList.add('on')); };
+      // On a page with the quick quote strip the bar waits until the visitor has scrolled past it, so it never covers the form.
+      const strip = document.getElementById('quick-quote');
+      const showBar = () => {
+        if (!strip || !('IntersectionObserver' in window)) { openBar(); return; }
+        new IntersectionObserver((es, io) => { if (es[0].boundingClientRect.bottom < 80) { io.disconnect(); openBar(); } }).observe(strip);
+      };
       // If the cookie banner is still open, the chat bar waits until it is answered, so the two never overlap.
       setTimeout(() => { if (document.documentElement.classList.contains('ck-open')) document.addEventListener('allium:consent', showBar, { once: true }); else showBar(); }, +wa.dataset.delay || 5000);
     }
