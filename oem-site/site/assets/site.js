@@ -121,6 +121,35 @@
     if (name) track(name, { link_location: linkLocation(a), link_page: location.pathname });
   });
 
+  /* ---------- quick quote strip (home): hands over to the step form ---------- */
+  document.querySelectorAll('form[data-quick-quote]').forEach(qq => {
+    const main = document.querySelector('#brief form.enq');
+    if (!main) return;
+    const q = n => qq.elements[n];
+    const err = (n, msg) => {
+      const f = q(n), e = document.getElementById(f.id + '-err');
+      if (msg) { f.setAttribute('aria-invalid', 'true'); e.textContent = msg; e.hidden = false; }
+      else { f.removeAttribute('aria-invalid'); e.textContent = ''; e.hidden = true; }
+    };
+    ['direction', 'email'].forEach(n => ['input', 'change'].forEach(evt => q(n).addEventListener(evt, () => { if (q(n).getAttribute('aria-invalid')) err(n, ''); })));
+    qq.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const badDir = q('direction').value === '', badMail = !emailOk(q('email').value.trim());
+      err('direction', badDir ? T.validation.direction : ''); err('email', badMail ? T.validation.email : '');
+      if (badDir) { q('direction').focus(); return; }
+      if (badMail) { q('email').focus(); return; }
+      const m = n => main.elements[n];
+      m('email').value = q('email').value.trim();
+      m('direction').value = q('direction').value;
+      m('direction').dispatchEvent(new Event('change'));
+      if (q('volume').value) m('volume').value = q('volume').value;
+      if (m('from')) m('from').value = 'quick-quote';
+      // Same path as pressing Continue in step 1: the step-1 lead and form_start are sent there.
+      main.querySelector('.fstep[data-step="1"] [data-next]').click();
+      main.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
   document.querySelectorAll('form.enq').forEach(form => {
     const el = n => form.elements[n];
     const steps = [...form.querySelectorAll('.fstep')];

@@ -893,3 +893,31 @@ html.ck-open .wa-fab{opacity:0;pointer-events:none}
 .nf-own .line-body>.kicker{font-size:11.5px;margin:0 0 8px}
 [id]{scroll-margin-top:90px}
 @media (max-width:640px){.pgrid.nf-two{grid-template-columns:1fr}.nf-cans .pgrid.four{grid-template-columns:1fr 1fr}.nf-cans .pcard{padding:14px}}
+
+/* Quick quote strip under the home facts row */
+.qq{display:grid;grid-template-columns:auto 1.2fr 1fr 1.3fr auto;gap:16px;align-items:end;margin-top:-1.5px;padding:20px 24px;border:1.5px solid var(--ink);background:var(--navy);color:#fff}
+.qq-title{margin:0 8px 0 0;align-self:center;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.02em;color:#fff;max-width:none}
+.qq-title .mono{display:block;margin-top:6px;font-size:10.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.qq .fld label{color:#fff;font-size:13px}
+.qq .fld input,.qq .fld select{border-color:#fff}
+.qq .ferr{color:#ffb4b0}
+.qq .btn{min-height:48px;white-space:nowrap}
+@media (max-width:1100px){.qq{grid-template-columns:1fr 1fr}.qq-title{grid-column:1/-1}.qq .btn{justify-content:space-between}}
+@media (max-width:640px){.qq{grid-template-columns:1fr;padding:20px 16px}.qq-title{grid-column:auto}}
+
+
+/* oem site: quote strip on the first screen, contact bar */
+.hero-photo+.facts{padding-top:0}
+.facts .qq{margin:-1px 0 44px}
+.qq-note{grid-column:1/-1;margin:0;max-width:none;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.75)}
+.qq-note a{color:#fff;text-decoration:underline}
+.enq,.qq{scroll-margin-top:96px}
+.topbar{background:var(--navy);color:#fff;font-size:13px}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:36px}
+.topbar-note{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.topbar-c{display:flex;gap:22px}
+.topbar a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;line-height:36px}
+.topbar a:hover{text-decoration:underline}
+@media (min-width:981px){.hero.hero-photo{padding:52px 0 48px}}
+@media (max-width:760px){.topbar-mail{display:none}}
+@media (max-width:640px){.topbar-in{flex-wrap:wrap;gap:0 16px;padding-top:4px;padding-bottom:4px}.topbar a{line-height:32px}.topbar-note{font-size:9.5px}.facts .qq{margin-bottom:32px}}
