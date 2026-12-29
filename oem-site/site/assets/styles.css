@@ -932,3 +932,8 @@ html.ck-open .wa-fab{opacity:0;pointer-events:none}
 .facts .qq .ferr{color:#b3261e}
 @media (max-width:640px){.facts .qq{margin:24px 0 32px;padding:22px 16px}}
 @media (min-width:1101px){.facts .qq{align-items:start}.facts .qq .btn{margin-top:27px}.facts .qq .qq-title{align-self:start;margin-top:28px}}
+
+/* certificates grid */
+.cert-h{margin-top:48px}
+.slip-grid.certs{margin-top:20px}
+.certs .term b{font-size:clamp(24px,2.2vw,30px)}
