@@ -307,10 +307,10 @@
     box.className = 'ck'; box.id = 'ck'; box.hidden = true;
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'ck-h'); box.setAttribute('aria-describedby', 'ck-p');
     box.innerHTML = '<div class="ck-in"><p class="mono ck-k" id="ck-h">Cookies</p>'
-      + '<p id="ck-p">We use cookies for analytics and to measure our advertising. Nothing is set until you choose. <a href="/privacy/#cookies">Privacy Notice</a></p>'
+      + '<p id="ck-p">We use cookies for analytics, to measure our advertising and to show our ads to people who have visited this site. Nothing is set until you choose. <a href="/privacy/#cookies">Privacy Notice</a></p>'
       + '<div class="ck-set" id="ck-set" hidden>'
       + '<label class="ck-opt"><input type="checkbox" role="switch" name="analytics"><span><b>Analytics</b><small>Google Analytics: visits and pages viewed, as anonymous statistics.</small></span></label>'
-      + '<label class="ck-opt"><input type="checkbox" role="switch" name="ads"><span><b>Advertising</b><small>Measuring whether our advertising brings visitors to the site.</small></span></label>'
+      + '<label class="ck-opt"><input type="checkbox" role="switch" name="ads"><span><b>Advertising</b><small>Measuring our advertising and showing our ads to people who have visited this site.</small></span></label>'
       + '</div><div class="ck-btns">'
       + '<button type="button" class="ck-btn" data-ck="accept">Accept all</button>'
       + '<button type="button" class="ck-btn" data-ck="reject">Reject all</button>'
