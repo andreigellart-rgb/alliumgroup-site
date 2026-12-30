@@ -82,6 +82,7 @@ const param = (hits, ev, key) => {
   }
   return null;
 };
+const adsConfigs = page => page.evaluate(() => (window.dataLayer || []).filter(a => a && a[0] === 'config' && /^AW-/.test(a[1])).length);
 const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem('allium_consent') || 'null'));
 
 console.log('\nBrowser checks');
@@ -106,6 +107,7 @@ console.log('\nBrowser checks');
   const c = await stored(page);
   ok(c && c.analytics === false && c.ads === false && typeof c.ts === 'number', 'Reject all stores {analytics:false, ads:false, ts}');
   ok(!(await cookies(page)).some(n => n.startsWith('_ga')), 'Reject all: no _ga cookie set');
+  ok(await adsConfigs(page) === 0, 'Reject all: Google Ads tag is not configured');
   ok(await page.$eval('#ck', el => el.hidden), 'banner hidden after Reject all');
   await page.reload({ waitUntil: 'networkidle0' });
   ok(await page.$eval('#ck', el => el.hidden), 'banner stays hidden on the next load');
@@ -120,6 +122,10 @@ console.log('\nBrowser checks');
   ok(names.includes('_ga') && names.includes('_ga_' + GA_ID.slice(2)), `Accept all sets _ga and _ga_${GA_ID.slice(2)} (got: ${names.join(', ') || 'none'})`);
   const c = await stored(page);
   ok(c && c.analytics === true && c.ads === true, 'Accept all stores {analytics:true, ads:true}');
+  ok(await adsConfigs(page) === 1, 'Accept all: Google Ads tag is configured once');
+  await page.evaluate(() => { const v = JSON.parse(localStorage.getItem('allium_consent')); delete v.v; localStorage.setItem('allium_consent', JSON.stringify(v)); });
+  await page.reload({ waitUntil: 'networkidle0' });
+  ok(await page.$eval('#ck', el => !el.hidden) && await adsConfigs(page) === 0, 'a choice made under the old wording is ignored and the banner is shown again');
   await ctx.close();
 }
 { // 4. Settings → analytics only; expired choice; footer link reopens
@@ -131,7 +137,8 @@ console.log('\nBrowser checks');
   await page.click('#ck [data-ck=save]'); await sleep(300);
   const c = await stored(page);
   ok(c && c.analytics === true && c.ads === false, 'Save stores {analytics:true, ads:false}');
-  await page.evaluate(() => localStorage.setItem('allium_consent', JSON.stringify({ analytics: true, ads: true, ts: Date.now() - 200 * 86400000 })));
+  ok(await adsConfigs(page) === 0, 'analytics only: Google Ads tag is not configured');
+  await page.evaluate(() => localStorage.setItem('allium_consent', JSON.stringify({ analytics: true, ads: true, v: 2, ts: Date.now() - 200 * 86400000 })));
   await page.reload({ waitUntil: 'networkidle0' });
   ok(await page.$eval('#ck', el => !el.hidden), 'banner is shown again when the choice is older than 6 months');
   await page.click('#ck [data-ck=reject]'); await sleep(200);
