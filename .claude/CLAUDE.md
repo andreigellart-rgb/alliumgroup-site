@@ -41,6 +41,8 @@
 
 ## Аналитика (GA4)
 - Тег GA4 с Consent Mode v2 живёт в `assets/consent.js`: это первый скрипт в `<head>` каждой страницы (синхронный). Measurement ID — константа `GA_ID` вверху файла; пустой ID выключает тег целиком. При правке `consent.js` тоже поднимай `?v=` на всех страницах.
+- Тег Google Ads (`ADS_ID` в `consent.js`) подключается только после согласия на Advertising.
+- При смене текста согласия в баннере подними `VERSION` в `consent.js`: прежний выбор сбросится, и баннер спросит заново.
 - Cookie-баннер (разметка создаётся в `site.js`, стили `.ck*`), выбор хранится в localStorage `allium_consent` 6 месяцев. Ссылка «Cookie settings» в футере всех страниц открывает баннер снова.
 - События GA отправляет функция `track()` в `site.js`: form_start, form_step, generate_lead (один раз на заявку; в режиме mailto — при открытии письма), request_catalogue, whatsapp_click, email_click, phone_click. В параметры событий никогда не передавать имя, email, телефон, компанию и текст сообщения.
 - Тесты: `cd tests && npm install && npm test` (puppeteer-core + локальный Chrome). `tests/node_modules` в `.gitignore`. Перед деплоем тесты должны проходить.
