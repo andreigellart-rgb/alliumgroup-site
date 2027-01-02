@@ -85,6 +85,26 @@
   try { utm = JSON.parse(sessionStorage.getItem('utm') || '{}'); } catch (e) { utm = {}; }
   if (UTM.some(k => qs.get(k))) { utm = {}; UTM.forEach(k => { if (qs.get(k)) utm[k] = qs.get(k).slice(0, 120); }); try { sessionStorage.setItem('utm', JSON.stringify(utm)); } catch (e) {} }
 
+  // Visit source for the enquiry notification: ad click, search, another site or direct. Kept for this tab session only.
+  // Only the kind of source is kept, never the Google click ID itself and never the full address of the previous page.
+  const visitSource = () => {
+    const camp = (qs.get('gad_campaignid') || '').replace(/\D/g, '').slice(0, 20);
+    if (['gclid', 'gbraid', 'wbraid'].some(k => qs.get(k))) return { name: 'Google Ads', camp };
+    if (qs.get('utm_source')) return { name: [qs.get('utm_source'), qs.get('utm_medium')].filter(Boolean).join(' / ').slice(0, 80) };
+    let host = '';
+    try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    if (!host || host === location.hostname.replace(/^www\./, '')) return null;
+    if (/^google\.[a-z.]+$/.test(host)) return { name: 'Google search' };
+    if (/(^|\.)bing\.com$/.test(host)) return { name: 'Bing search' };
+    return { name: host.slice(0, 80) };
+  };
+  let src = visitSource();
+  try {
+    if (src) sessionStorage.setItem('src', JSON.stringify(src));
+    else src = JSON.parse(sessionStorage.getItem('src') || 'null');
+  } catch (e) {}
+  const withSource = from => [(src && src.name) || 'direct or unknown', from, src && src.camp ? 'campaign ' + src.camp : ''].filter(Boolean).join(' · ');
+
   const LABELS = { email: 'Email', direction: 'Enquiry about', name: 'Name', company: 'Company / brand', market: 'Target market(s)', phone: 'Phone / WhatsApp', volume: 'Estimated volume', wholesale: 'Expected wholesale volume', launch: 'Planned launch', strength: 'Nicotine strength', flavour: 'Flavours', packaging: 'Packaging', found: 'How they found us', message: 'Project', intent: 'Intent', source: 'Source page', from: 'Came from', utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign', utm_term: 'utm_term', utm_content: 'utm_content' };
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -97,6 +117,7 @@
     const url = CFG.form && CFG.form.leadEndpoint;
     if (!url || CFG.form.mode === 'preview') return false;
     const clean = {}; Object.keys(data).forEach(k => { if (data[k]) clean[k] = data[k]; });
+    clean.from = withSource(clean.from);
     const body = JSON.stringify(Object.assign({ event: 'lead', stage, site: location.hostname.replace(/^www\./, ''), page: location.pathname }, clean));
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return true;
